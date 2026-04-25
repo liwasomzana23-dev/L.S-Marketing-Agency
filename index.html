@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="L.S Marketing Agency, led by CEO Liwalam Somzana, creates brand strategy, digital campaigns, websites, and social media growth systems for businesses ready to grow."
+  >
+  <title>L.S Marketing Agency | Strategy, Creative, and Digital Growth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    :root {
+      --bg: #f7f1e8;
+      --bg-soft: #f0e2d1;
+      --surface: rgba(255, 250, 244, 0.8);
+      --surface-strong: #fffaf4;
+      --ink: #181514;
+      --ink-soft: #5f554f;
+      --accent: #d55536;
+      --accent-warm: #ef9a57;
+      --accent-deep: #94311e;
+      --line: rgba(24, 21, 20, 0.1);
+      --line-strong: rgba(24, 21, 20, 0.18);
+      --shadow: 0 28px 70px rgba(60, 34, 22, 0.18);
+      --shadow-soft: 0 16px 34px rgba(70, 47, 37, 0.1);
+      --radius: 30px;
+      --radius-sm: 20px;
+      --container: min(1160px, calc(100% - 1.5rem));
+      --nav-height: 84px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(213, 85, 54, 0.14), transparent 26%),
+        radial-gradient(circle at 88% 14%, rgba(239, 154, 87, 0.18), transparent 22%),
+        linear-gradient(180deg, #fbf5ed 0%, #f3e6d7 42%, #f9f4ec 100%);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    body::before {
+      background:
+        linear-gradient(150deg, rgba(255, 255, 255, 0.55), transparent 28%),
+        radial-gradient(circle at 20% 22%, rgba(213, 85, 54, 0.1), transparent 24%);
+    }
+
+    body::after {
+      background-image:
+        linear-gradient(rgba(24, 21, 20, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24, 21, 20, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      opacity: 0.45;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    section[id] {
+      scroll-margin-top: calc(var(--nav-height) + 24px);
+    }
+
+    .container {
+      width: var(--container);
+      margin: 0 auto;
+    }
+
+    .section {
+      position: relative;
+      padding: clamp(4.5rem, 8vw, 6.75rem) 0;
+    }
+
+    .section-alt::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.16));
+      border-top: 1px solid rgba(24, 21, 20, 0.06);
+      border-bottom: 1px solid rgba(24, 21, 20, 0.06);
+      z-index: -1;
+    }
+
+    .section-intro {
+      max-width: 44rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.95rem;
+      color: var(--accent-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 2.7rem;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(213, 85, 54, 0.2), var(--accent));
+    }
+
+    .section-title {
+      margin: 0 0 0.9rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+    }
+
+    .section-copy {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 241, 232, 0.72);
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(251, 245, 237, 0.9);
+      border-color: var(--line);
+      box-shadow: 0 12px 30px rgba(47, 28, 18, 0.08);
+    }
+
+    .nav {
+      min-height: var(--nav-height);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1rem 0;
+    }
+
+    .brand-mark {
+      width: 2.8rem;
+      height: 2.8rem;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+      color: #fffaf4;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 18px 28px rgba(213, 85, 54, 0.26);
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 0.08rem;
+    }
+
+    .brand-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .brand-subtitle {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .nav-toggle {
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.66);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .nav-toggle:hover,
+    .nav-toggle:focus-visible {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.88);
+      border-color: var(--line-strong);
+    }
+
+    .nav-menu {
+      grid-column: 1 / -1;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.35s ease, padding-bottom 0.35s ease;
+    }
+
+    .nav-menu.open {
+      max-height: 360px;
+      opacity: 1;
+      padding-bottom: 1rem;
+    }
+
+    .nav-links {
+      display: grid;
+      gap: 0.3rem;
+      padding-top: 0.4rem;
+    }
+
+    .nav-links a {
+      padding: 0.78rem 0.95rem;
+      border-radius: 999px;
+      color: var(--ink-soft);
+      transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--ink);
+      transform: translateX(2px);
+    }
+
+    .nav-actions {
+      padding-top: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.95rem 1.45rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 700;
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+      color: #fffaf4;
+      box-shadow: 0 18px 34px rgba(213, 85, 54, 0.24);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      box-shadow: 0 22px 36px rgba(213, 85, 54, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.5);
+      border-color: var(--line);
+      color: var(--ink);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: var(--line-strong);
+    }
+
+    .nav-actions .btn {
+      width: 100%;
+    }
+
+    .hero {
+      padding: clamp(4.8rem, 9vw, 7rem) 0 4.3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(24, 21, 20, 0.09);
+      background: rgba(255, 255, 255, 0.54);
+      color: var(--accent-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-label::before {
+      content: "";
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+      box-shadow: 0 0 0 6px rgba(213, 85, 54, 0.1);
+    }
+
+    .hero-title {
+      margin: 1rem 0 1.1rem;
+      max-width: 11ch;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(3.3rem, 11vw, 6.8rem);
+      line-height: 0.9;
+      letter-spacing: -0.06em;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      max-width: 38rem;
+      color: var(--ink-soft);
+      font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin: 2rem 0 2.1rem;
+    }
+
+    .hero-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      max-width: 44rem;
+    }
+
+    .strip-card {
+      padding: 1rem 1.05rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.52);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(12px);
+    }
+
+    .strip-card strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-size: 1rem;
+    }
+
+    .strip-card span {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+
+    .hero-stage {
+      position: relative;
+    }
+
+    .stage-frame {
+      position: relative;
+      min-height: 460px;
+      padding: 1.1rem;
+      border-radius: var(--radius);
+      background: linear-gradient(160deg, #1c1715 0%, #2f2620 62%, #43362f 100%);
+      color: #fffaf4;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .stage-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.08), transparent 26%),
+        radial-gradient(circle at 82% 18%, rgba(239, 154, 87, 0.28), transparent 22%),
+        radial-gradient(circle at 16% 80%, rgba(213, 85, 54, 0.34), transparent 24%);
+    }
+
+    .stage-frame::after {
+      content: "";
+      position: absolute;
+      inset: 1rem;
+      border-radius: calc(var(--radius) - 8px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      opacity: 0.9;
+    }
+
+    .stage-chip,
+    .stage-card {
+      position: absolute;
+      z-index: 1;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 250, 244, 0.09);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .stage-chip {
+      top: 1.35rem;
+      right: 1.35rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .stage-card {
+      border-radius: 24px;
+      padding: 1.3rem;
+    }
+
+    .card-primary {
+      top: 4.2rem;
+      left: 1.35rem;
+      right: 1.35rem;
+    }
+
+    .card-primary h2,
+    .card-note h3,
+    .card-metric h3 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      letter-spacing: -0.04em;
+    }
+
+    .card-primary h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 0.95;
+      max-width: 9ch;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-primary p,
+    .card-note p,
+    .card-metric p {
+      margin: 0;
+      color: rgba(255, 250, 244, 0.76);
+      font-size: 0.95rem;
+    }
+
+    .signal-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .signal-list span {
+      padding: 0.48rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fffaf4;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .card-metric {
+      left: 1.35rem;
+      bottom: 1.35rem;
+      width: min(54%, 18rem);
+    }
+
+    .card-metric h3 {
+      font-size: 1.55rem;
+      line-height: 0.95;
+      margin-bottom: 0.45rem;
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+      color: rgba(255, 250, 244, 0.82);
+    }
+
+    .metric-row:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .card-note {
+      right: 1.35rem;
+      bottom: 2.55rem;
+      width: min(38%, 15rem);
+      transform: rotate(6deg);
+      background: linear-gradient(160deg, rgba(255, 244, 228, 0.18), rgba(255, 255, 255, 0.08));
+    }
+
+    .card-note h3 {
+      font-size: 1.45rem;
+      line-height: 0.96;
+      margin-bottom: 0.4rem;
+    }
+
+    .service-grid,
+    .process-grid,
+    .contact-grid,
+    .insight-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .service-card,
+    .about-card,
+    .insight-card,
+    .process-card,
+    .contact-card,
+    .contact-panel {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .service-card {
+      padding: 1.45rem;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -10% -45% 50%;
+      height: 10rem;
+      background: radial-gradient(circle, rgba(239, 154, 87, 0.16), transparent 72%);
+    }
+
+    .service-card:hover,
+    .service-card:focus-within {
+      transform: translateY(-4px);
+      border-color: rgba(213, 85, 54, 0.22);
+      box-shadow: var(--shadow);
+    }
+
+    .service-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      color: var(--accent-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .service-index::before {
+      content: "";
+      width: 0.85rem;
+      height: 0.2rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+    }
+
+    .service-card h3 {
+      margin: 0 0 0.65rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2rem;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--ink-soft);
+    }
+
+    .about-grid {
+      display: grid;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .about-card {
+      padding: 1.6rem;
+    }
+
+    .about-card h3 {
+      margin: 0 0 0.9rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .about-card p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.4rem;
+    }
+
+    .tag-list span {
+      padding: 0.55rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(24, 21, 20, 0.08);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .insight-card {
+      padding: 1.3rem;
+    }
+
+    .insight-card strong {
+      display: inline-block;
+      margin-bottom: 0.45rem;
+      color: var(--accent-deep);
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .insight-card h4 {
+      margin: 0 0 0.45rem;
+      font-size: 1.08rem;
+    }
+
+    .insight-card p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .process-card {
+      padding: 1.55rem;
+      min-height: 100%;
+    }
+
+    .process-card::before {
+      content: attr(data-step);
+      position: absolute;
+      top: 0.75rem;
+      right: 1rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 4.2rem;
+      line-height: 1;
+      color: rgba(24, 21, 20, 0.07);
+    }
+
+    .process-card span {
+      display: inline-block;
+      margin-bottom: 0.8rem;
+      color: var(--accent-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .process-card h3 {
+      margin: 0 0 0.55rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.8rem;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+
+    .process-card p {
+      margin: 0;
+      color: var(--ink-soft);
+    }
+
+    .contact-wrap {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-panel {
+      padding: 1.65rem;
+      background: linear-gradient(145deg, #231a17 0%, #3a231c 44%, #cf5538 120%);
+      color: #fffaf4;
+      border-color: rgba(255, 255, 255, 0.06);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.08), transparent 26%),
+        radial-gradient(circle at 90% 12%, rgba(239, 154, 87, 0.32), transparent 24%);
+      pointer-events: none;
+    }
+
+    .contact-panel > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-panel .section-label {
+      color: #ffd8c3;
+    }
+
+    .contact-panel .section-label::before {
+      background: linear-gradient(90deg, rgba(255, 216, 195, 0.25), #ffd8c3);
+    }
+
+    .contact-panel h2 {
+      margin: 0 0 0.8rem;
+      max-width: 10ch;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+    }
+
+    .contact-panel p {
+      margin: 0;
+      max-width: 30rem;
+      color: rgba(255, 250, 244, 0.82);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-actions .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #fffaf4;
+    }
+
+    .contact-actions .btn-secondary:hover,
+    .contact-actions .btn-secondary:focus-visible {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-height: 100%;
+      padding: 1.35rem;
+    }
+
+    .contact-label {
+      color: var(--accent-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .contact-card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .contact-card p {
+      margin: 0;
+      color: var(--ink-soft);
+    }
+
+    .contact-card .btn {
+      margin-top: auto;
+      width: fit-content;
+    }
+
+    .footer {
+      padding: 2rem 0 3rem;
+      text-align: center;
+      color: var(--ink-soft);
+    }
+
+    .footer p {
+      margin: 0.35rem 0;
+    }
+
+    .footer-brand {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.8rem;
+      color: var(--ink);
+    }
+
+    .footer-rule {
+      width: 4rem;
+      height: 1px;
+      margin: 0.9rem auto;
+      background: linear-gradient(90deg, transparent, rgba(24, 21, 20, 0.22), transparent);
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    [data-reveal].visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 {
+      transition-delay: 0.08s;
+    }
+
+    .delay-2 {
+      transition-delay: 0.16s;
+    }
+
+    .delay-3 {
+      transition-delay: 0.24s;
+    }
+
+    @media (min-width: 760px) {
+      .service-grid,
+      .process-grid,
+      .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 880px) {
+      .about-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+      }
+
+      .insight-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-wrap {
+        grid-template-columns: 1.06fr 0.94fr;
+        align-items: stretch;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .nav {
+        grid-template-columns: auto 1fr auto;
+      }
+
+      .nav-toggle {
+        display: none;
+      }
+
+      .nav-menu {
+        grid-column: auto;
+        max-height: none;
+        opacity: 1;
+        overflow: visible;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        padding-top: 0;
+      }
+
+      .nav-links a {
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0.95rem;
+        right: 0.95rem;
+        bottom: 0.55rem;
+        height: 1px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.3s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        background: transparent;
+        transform: none;
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a:focus-visible::after {
+        transform: scaleX(1);
+      }
+
+      .nav-actions {
+        padding-top: 0;
+      }
+
+      .nav-actions .btn {
+        width: auto;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.02fr 0.98fr;
+        gap: 2.1rem;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .card-metric,
+      .card-note {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        width: auto;
+        transform: none;
+        margin-top: 0.85rem;
+      }
+
+      .stage-frame {
+        min-height: auto;
+        padding-top: 4.5rem;
+      }
+
+      .card-primary {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+      }
+
+      .contact-actions {
+        flex-direction: column;
+      }
+
+      .contact-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="#top" aria-label="L.S Marketing Agency home">
+          <span class="brand-mark">L.S</span>
+          <span class="brand-copy">
+            <span class="brand-title">Creative Growth Partner</span>
+            <span class="brand-subtitle">L.S Marketing Agency</span>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Toggle navigation"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M4 12H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </button>
+
+        <div class="nav-menu" id="nav-menu">
+          <div class="nav-links">
+            <a href="#services" data-close-menu>Services</a>
+            <a href="#about" data-close-menu>About</a>
+            <a href="#process" data-close-menu>Process</a>
+            <a href="#contact" data-close-menu>Contact</a>
+          </div>
+
+          <div class="nav-actions">
+            <a class="btn btn-primary" href="mailto:L.SMarketingAgency@gmail.com?subject=Project%20Enquiry">
+              Start a Project
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <span class="hero-label">Strategy. Creative. Growth.</span>
+          <h1 class="hero-title" id="hero-title">We build brands that get remembered and chosen.</h1>
+          <p class="hero-subtitle">
+            L.S Marketing Agency creates bold digital presence for businesses that want
+            sharper positioning, stronger visibility, and marketing that actually moves people.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:L.SMarketingAgency@gmail.com?subject=Project%20Enquiry">
+              Get in Touch
+            </a>
+            <a class="btn btn-secondary" href="#services">See Our Services</a>
+          </div>
+
+          <div class="hero-strip">
+            <article class="strip-card delay-1" data-reveal>
+              <strong>Brand Direction</strong>
+              <span>Clear identity systems with a confident visual point of view.</span>
+            </article>
+            <article class="strip-card delay-2" data-reveal>
+              <strong>Digital Campaigns</strong>
+              <span>Creative campaigns built for awareness, action, and momentum.</span>
+            </article>
+            <article class="strip-card delay-3" data-reveal>
+              <strong>Launch-Ready Websites</strong>
+              <span>Fast, focused sites that support the story and the sale.</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-stage delay-1" data-reveal>
+          <div class="stage-frame">
+            <div class="stage-chip">Campaign Studio</div>
+
+            <div class="stage-card card-primary">
+              <h2>Creative direction with a conversion mindset.</h2>
+              <p>
+                We shape the message, sharpen the visuals, and build the digital touchpoints
+                that help brands feel premium, clear, and impossible to ignore.
+              </p>
+              <div class="signal-list">
+                <span>Brand Strategy</span>
+                <span>Paid Campaigns</span>
+                <span>Content Systems</span>
+                <span>Website Builds</span>
+              </div>
+            </div>
+
+            <div class="stage-card card-metric">
+              <h3>What the work should do</h3>
+              <p>Every output needs to look good, read clearly, and create movement.</p>
+              <div class="metric-list">
+                <div class="metric-row">
+                  <span>Visibility</span>
+                  <strong>Earn attention</strong>
+                </div>
+                <div class="metric-row">
+                  <span>Trust</span>
+                  <strong>Build confidence</strong>
+                </div>
+                <div class="metric-row">
+                  <span>Action</span>
+                  <strong>Prompt response</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-card card-note">
+              <h3>Current focus</h3>
+              <p>Tighter message. Stronger creative. Better follow-through across every channel.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <span class="section-label">Services</span>
+          <h2 class="section-title">Creative marketing built to help businesses grow with intention.</h2>
+          <p class="section-copy">
+            From brand design to digital execution, our service mix is built for businesses
+            that need both sharp presentation, practical growth support, and stronger social media momentum.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card delay-1" data-reveal>
+            <span class="service-index">01</span>
+            <h3>Digital Marketing</h3>
+            <p>
+              Campaign planning, channel strategy, and audience-focused execution built to
+              keep your brand visible and active online.
+            </p>
+          </article>
+
+          <article class="service-card delay-2" data-reveal>
+            <span class="service-index">02</span>
+            <h3>Brand Design</h3>
+            <p>
+              Identity systems, visual language, and design direction that help your business
+              feel consistent, polished, and memorable.
+            </p>
+          </article>
+
+          <article class="service-card delay-3" data-reveal>
+            <span class="service-index">03</span>
+            <h3>Website Development</h3>
+            <p>
+              Responsive websites that present your offer clearly, support credibility, and
+              give potential clients an easier next step.
+            </p>
+          </article>
+
+          <article class="service-card delay-3" data-reveal>
+            <span class="service-index">04</span>
+            <h3>Social Media Management &amp; Growth</h3>
+            <p>
+              Ongoing content support, growth-focused planning, brand consistency, and
+              scheduling systems that help your social presence expand without feeling scattered.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <span class="section-label">About</span>
+          <h2 class="section-title">A modern agency approach with strategy at the center.</h2>
+          <p class="section-copy">
+            Led by CEO Liwalam Somzana, L.S Marketing Agency helps businesses connect the dots
+            between branding, visibility, and digital performance so every part of the online presence works together.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-card" data-reveal>
+            <h3>We do not just make brands look better. We help them land better.</h3>
+            <p>
+              Under the direction of CEO Liwalam Somzana, our work is designed for businesses that need
+              stronger identity, more focused communication, and digital experiences that
+              feel current, deliberate, and commercially useful. The goal is simple:
+              build a brand presence people trust, remember, and respond to.
+            </p>
+
+            <div class="tag-list">
+              <span>Clear messaging</span>
+              <span>Intentional design</span>
+              <span>Growth-minded execution</span>
+              <span>CEO-led direction</span>
+              <span>Collaborative process</span>
+            </div>
+          </article>
+
+          <div class="insight-grid">
+            <article class="insight-card delay-1" data-reveal>
+              <strong>Approach</strong>
+              <h4>Strategy before decoration</h4>
+              <p>We start with the message, the audience, and the offer before building outward.</p>
+            </article>
+
+            <article class="insight-card delay-2" data-reveal>
+              <strong>Creative</strong>
+              <h4>Distinct visual language</h4>
+              <p>Strong type, confident layouts, and branding choices that feel specific to you.</p>
+            </article>
+
+            <article class="insight-card delay-2" data-reveal>
+              <strong>Execution</strong>
+              <h4>Built for digital reality</h4>
+              <p>Web, social, and campaign assets created to perform in the spaces where people actually engage.</p>
+            </article>
+
+            <article class="insight-card delay-3" data-reveal>
+              <strong>Partnership</strong>
+              <h4>Made to support momentum</h4>
+              <p>We keep the process clear, practical, and aligned with the growth stage of your business.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <span class="section-label">Process</span>
+          <h2 class="section-title">A focused path from idea to launch.</h2>
+          <p class="section-copy">
+            A clean workflow helps us stay creative without losing clarity, speed, or direction.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card delay-1" data-reveal data-step="01">
+            <span>Discover</span>
+            <h3>Understand the brand and the brief.</h3>
+            <p>
+              We learn your goals, audience, offer, and current challenges so the work starts
+              from the right strategic angle.
+            </p>
+          </article>
+
+          <article class="process-card delay-2" data-reveal data-step="02">
+            <span>Develop</span>
+            <h3>Shape the identity and the message.</h3>
+            <p>
+              We refine the look, voice, and structure of the project so the brand feels
+              coherent across design, content, and digital touchpoints.
+            </p>
+          </article>
+
+          <article class="process-card delay-3" data-reveal data-step="03">
+            <span>Deliver</span>
+            <h3>Launch work that is ready to be used.</h3>
+            <p>
+              We hand over a polished outcome that is built for real-world marketing use,
+              whether that means social content, campaigns, or a full website.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-wrap">
+          <article class="contact-panel" data-reveal>
+            <span class="section-label">Contact</span>
+            <h2>Ready to build a sharper digital presence?</h2>
+            <p>
+              Tell us what you are building, where your brand feels stuck, or what kind of
+              marketing support you need next. We will help you shape the next move.
+            </p>
+
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="mailto:L.SMarketingAgency@gmail.com?subject=Project%20Enquiry">
+                Email the Agency
+              </a>
+              <a class="btn btn-secondary" href="tel:+27782709622">Call 078 270 9622</a>
+            </div>
+          </article>
+
+          <div class="contact-grid">
+            <article class="contact-card delay-1" data-reveal>
+              <span class="contact-label">Email</span>
+              <h3><a href="mailto:L.SMarketingAgency@gmail.com">L.SMarketingAgency@gmail.com</a></h3>
+              <p>Use email for project enquiries, collaborations, and service requests.</p>
+              <a class="btn btn-secondary" href="mailto:L.SMarketingAgency@gmail.com?subject=Project%20Enquiry">
+                Send Email
+              </a>
+            </article>
+
+            <article class="contact-card delay-2" data-reveal>
+              <span class="contact-label">Phone</span>
+              <h3><a href="tel:+27782709622">078 270 9622</a></h3>
+              <p>Reach out directly if you want to talk through the project before emailing.</p>
+              <a class="btn btn-secondary" href="tel:+27782709622">Call Now</a>
+            </article>
+
+            <article class="contact-card delay-2" data-reveal>
+              <span class="contact-label">Focus</span>
+              <h3>Brands ready to grow</h3>
+              <p>Best for businesses that want clearer messaging, better presentation, and stronger online visibility.</p>
+            </article>
+
+            <article class="contact-card delay-3" data-reveal>
+              <span class="contact-label">What to send</span>
+              <h3>Your goals, timeline, and current challenges</h3>
+              <p>A short brief is enough for us to understand the shape of the project and the best next step.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" data-reveal>
+      <p class="footer-brand">L.S Marketing Agency</p>
+      <div class="footer-rule"></div>
+      <p>Creative marketing solutions for growth, visibility, and digital impact.</p>
+      <p>
+        <a href="mailto:L.SMarketingAgency@gmail.com">L.SMarketingAgency@gmail.com</a>
+        &middot;
+        <a href="tel:+27782709622">078 270 9622</a>
+      </p>
+      <p>&copy; <span id="year"></span> L.S Marketing Agency. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.querySelector(".site-header");
+    const navToggle = document.querySelector(".nav-toggle");
+    const navMenu = document.getElementById("nav-menu");
+    const closeMenuLinks = document.querySelectorAll("[data-close-menu]");
+    const revealItems = document.querySelectorAll("[data-reveal]");
+    const year = document.getElementById("year");
+
+    const setHeaderState = () => {
+      if (!header) {
+        return;
+      }
+
+      header.classList.toggle("scrolled", window.scrollY > 18);
+    };
+
+    const closeMenu = () => {
+      if (!navMenu || !navToggle) {
+        return;
+      }
+
+      navMenu.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    };
+
+    setHeaderState();
+    window.addEventListener("scroll", setHeaderState, { passive: true });
+
+    if (navToggle && navMenu) {
+      navToggle.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      closeMenuLinks.forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 960) {
+          closeMenu();
+        }
+      });
+    }
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.16,
+          rootMargin: "0px 0px -32px 0px"
+        }
+      );
+
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("visible"));
+    }
+
+    if (year) {
+      year.textContent = new Date().getFullYear();
+    }
+  </script>
+</body>
+</html>
